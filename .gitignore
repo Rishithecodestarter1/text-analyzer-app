@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Local embedded database data
+backend/.pglite/
+*.sqlite
+*.db
+
+# Build outputs
+dist/
+build/
+frontend/dist/
+backend/dist/
+
+# Test & coverage artifacts
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
