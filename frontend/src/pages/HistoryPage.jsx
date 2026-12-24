@@ -23,8 +23,29 @@ export default function HistoryPage() {
   }, []);
 
   useEffect(() => {
-    loadHistory();
-  }, [loadHistory]);
+    let active = true;
+    apiRequest('/api/submissions')
+      .then((data) => {
+        if (active) {
+          setSubmissions(data.submissions || []);
+          setError('');
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err.message || 'Failed to load submission history.');
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleRetry = async (submissionId) => {
     setRetryingId(submissionId);

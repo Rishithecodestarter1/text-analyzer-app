@@ -1,0 +1,9 @@
+# Technical Decisions Log
+
+| Date | Decision | Rationale | Alternatives Considered | Status |
+|---|---|---|---|---|
+| `2026-12-24` | Select **`BillCraft`** as primary 6–8 week Flagship; pause **`QueueLess`** | `BillCraft` uses TypeScript end-to-end + React + Redux Toolkit + Express + PostgreSQL + CI, aligning directly with top Indian hiring demand (`INDIA_JOB_MARKET_RESEARCH.md`) and real B2B operations depth (`paise` math, `FOR UPDATE`, idempotency). Splitting time with `QueueLess` risks two half-built projects. | Building `QueueLess` on MongoDB, or expanding `Task_tech` into a multi-purpose SaaS | Recommended (Active Plan) |
+| `2026-12-24` | Keep **`Task_tech`** in JavaScript + React Context and polish CI/Docker/tests as **Supporting Project #1** | `Task_tech` already passes unit, integration, and E2E suites cleanly; rewriting it to TypeScript + Redux delays live deployment and duplicates `BillCraft`'s TS + Redux stack. Containerizing and deploying it yields a fast live AI + PostgreSQL proof of work. | Rewriting all of `Task_tech` to TypeScript immediately | Adopted |
+| `2026-12-24` | Reject retries on `'processing'` submissions with `409 Conflict` | Prevents duplicate concurrent LLM calls if two retry requests arrive simultaneously. | Ignoring duplicate calls or queueing background workers | Implemented & Tested |
+| `2026-12-24` | Separate `useAuth` hook into `frontend/src/context/useAuth.js` and refactor `useEffect` fetchers | Resolves React 19 `eslint-plugin-react-hooks` (`set-state-in-effect`) and `react-refresh` warnings cleanly without suppressing ESLint rules. | Disabling ESLint rules | Implemented |
+| `2026-12-24` | Recommend **Neon + Render + Vercel** over Render Free Postgres | Render Free Postgres expires after 30 days, whereas Neon Free provides 1 GB persistent serverless Postgres with 100 CU-hrs/month. | Render Postgres (expires in 30 days) or Railway trial | Documented |

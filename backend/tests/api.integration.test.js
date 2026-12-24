@@ -167,6 +167,14 @@ test('Full REST API integration: Auth, Validation, AI <=100w, Retry, History & U
     const failedId = failedCreate.body.error.submissionId;
     assert.ok(failedId);
 
+    // Verify concurrent retry is blocked with 409 while status is 'processing'
+    await pool.query(`UPDATE submissions SET status = 'processing' WHERE id = $1`, [failedId]);
+    const processingRetryRes = await request(app)
+      .post(`/api/submissions/${failedId}/retry`)
+      .set('Authorization', `Bearer ${tokenA}`);
+    assert.equal(processingRetryRes.status, 409);
+    await pool.query(`UPDATE submissions SET status = 'failed' WHERE id = $1`, [failedId]);
+
     aiMode = 'normal';
     const retryRes = await request(app)
       .post(`/api/submissions/${failedId}/retry`)

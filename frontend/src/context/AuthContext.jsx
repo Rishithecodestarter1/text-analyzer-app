@@ -1,34 +1,40 @@
-import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 import { apiRequest, getStoredToken, setStoredToken } from '../api/client.js';
-
-const AuthContext = createContext(null);
+import { AuthContext } from './useAuth.js';
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  const loadCurrentUser = useCallback(async () => {
-    const token = getStoredToken();
-    if (!token) {
-      setUser(null);
-      setLoading(false);
-      return;
-    }
-
-    try {
-      const data = await apiRequest('/api/auth/me', { token });
-      setUser(data.user);
-    } catch {
-      setStoredToken('');
-      setUser(null);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [loading, setLoading] = useState(() => Boolean(getStoredToken()));
 
   useEffect(() => {
-    loadCurrentUser();
-  }, [loadCurrentUser]);
+    const token = getStoredToken();
+    if (!token) {
+      return undefined;
+    }
+
+    let active = true;
+    apiRequest('/api/auth/me', { token })
+      .then((data) => {
+        if (active) {
+          setUser(data.user);
+        }
+      })
+      .catch(() => {
+        setStoredToken('');
+        if (active) {
+          setUser(null);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const register = async ({ name, email, password }) => {
     const data = await apiRequest('/api/auth/register', {
@@ -71,12 +77,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error('useAuth must be used inside an AuthProvider');
-  }
-  return ctx;
 }

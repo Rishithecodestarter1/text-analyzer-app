@@ -28,6 +28,7 @@ Users register and log in securely, enter **10 text passages (150–250 words ea
 | AI Providers | `groq-sdk` (`openai/gpt-oss-120b`) and `@google/genai` (`gemini-4-hydrogen`) |
 | API Docs | OpenAPI 3.0 + `swagger-ui-express` (`/api-docs`) |
 | Testing | Node.js `node:test`, `supertest`, and Playwright |
+| Quality & Ops | ESLint, GitHub Actions CI (`.github/workflows/ci.yml`), Docker & Docker Compose |
 | Deployment | Vercel (Frontend), Render (Backend), Neon (PostgreSQL) |
 
 ---
@@ -132,8 +133,10 @@ Frontend runs at `http://localhost:5173`.
 | Backend | `npm run dev` | Start backend with watch mode |
 | Backend | `npm start` | Start backend in production mode |
 | Backend | `npm run migrate` | Apply SQL migrations |
+| Backend | `npm run lint` | Run ESLint checks on backend code & tests |
 | Backend | `npm test` | Run unit & Supertest API integration tests |
 | Frontend | `npm run dev` | Start Vite dev server |
+| Frontend | `npm run lint` | Run ESLint & React Hooks checks |
 | Frontend | `npm run build` | Build production bundle (`frontend/dist`) |
 | Frontend | `npm run test:unit` | Run frontend utility unit tests |
 | Frontend | `npm run test:e2e` | Run Playwright browser end-to-end tests |
@@ -174,10 +177,9 @@ Interactive Swagger/OpenAPI documentation is available at `/api-docs` (and raw J
 
 ## Documentation Index
 
-- [Project Plan](docs/PROJECT_PLAN.md)
-- [Requirements Checklist](docs/REQUIREMENTS_CHECKLIST.md)
-- [ER Diagram & Schema Notes](docs/ER_DIAGRAM.md)
-- [Beginner's Guide](docs/BEGINNER_GUIDE.md)
-- [Interview Preparation Q&A](docs/INTERVIEW_PREPARATION.md)
-- [Assumptions](docs/ASSUMPTIONS.md)
-- [Final Test Report](docs/FINAL_TEST_REPORT.md)
+- [PRD](PRD.md) | [Architecture](ARCHITECTURE.md) | [Database](DATABASE.md) | [API Reference](API.md)
+- [Security](SECURITY.md) | [Testing](TESTING.md) | [Test Report](TEST_REPORT.md) | [Deployment](DEPLOYMENT.md)
+- [Portfolio Case Study](PORTFOLIO_CASE_STUDY.md) | [Contributing](CONTRIBUTING.md)
+- [Beginner's Guide](docs/BEGINNER_GUIDE.md) | [Learning Guide](LEARNING_GUIDE.md) | [Exercises](INDEPENDENT_CODING_EXERCISES.md)
+- [Interview Prep](INTERVIEW_PREPARATION.md) | [Career Roadmap](CAREER_ROADMAP.md) | [Job Market Research](INDIA_JOB_MARKET_RESEARCH.md)
+- Detailed Specs: [Project Plan](docs/PROJECT_PLAN.md) | [Requirements](docs/REQUIREMENTS_CHECKLIST.md) | [ER Diagram](docs/ER_DIAGRAM.md) | [Assumptions](docs/ASSUMPTIONS.md)
