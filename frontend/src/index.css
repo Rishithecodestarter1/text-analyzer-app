@@ -43,6 +43,15 @@ a:hover {
   text-decoration: underline;
 }
 
+.btn:focus-visible,
+.nav-link:focus-visible,
+.jump-pill:focus-visible,
+.back-link:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 h1,
 h2,
 h3,

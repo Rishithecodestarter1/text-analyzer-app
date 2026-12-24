@@ -49,7 +49,7 @@ function createPGlitePool(dataDir) {
   };
 }
 
-function createPgPool(databaseUrl) {
+function createPgPool(databaseUrl, rejectUnauthorized = false) {
   const needsSsl =
     databaseUrl.includes('sslmode=require') ||
     databaseUrl.includes('neon.tech') ||
@@ -58,7 +58,7 @@ function createPgPool(databaseUrl) {
 
   const pool = new Pool({
     connectionString: databaseUrl,
-    ssl: needsSsl ? { rejectUnauthorized: false } : false,
+    ssl: needsSsl ? { rejectUnauthorized } : false,
   });
 
   return {
@@ -84,7 +84,7 @@ export function getPool() {
 
   const env = getEnv();
   if (env.databaseUrl && process.env.USE_PGLITE !== 'true') {
-    activePool = createPgPool(env.databaseUrl);
+    activePool = createPgPool(env.databaseUrl, env.databaseSslRejectUnauthorized);
   } else {
     const dir = process.env.NODE_ENV === 'test' ? 'memory://' : env.pgliteDir;
     activePool = createPGlitePool(dir);

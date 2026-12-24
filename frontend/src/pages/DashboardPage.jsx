@@ -26,17 +26,12 @@ export default function DashboardPage() {
   const resultSectionRef = useRef(null);
 
   const stats = useMemo(() => {
-    let validCount = 0;
-    let totalWords = 0;
     const statuses = texts.map((text) => {
       const words = countWords(text);
-      totalWords += words;
-      const status = getWordStatus(words);
-      if (status.valid) {
-        validCount += 1;
-      }
-      return { words, ...status };
+      return { words, ...getWordStatus(words) };
     });
+    const validCount = statuses.filter((s) => s.valid).length;
+    const totalWords = statuses.reduce((sum, s) => sum + s.words, 0);
     return {
       validCount,
       totalWords,

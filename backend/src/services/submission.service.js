@@ -1,6 +1,7 @@
 import { getPool } from '../db/pool.js';
 import { aiService as defaultAIService } from './ai.service.js';
 import {
+  ConflictError,
   ForbiddenError,
   NotFoundError,
   ValidationError,
@@ -212,6 +213,10 @@ export async function retryFailedSubmission(
   { pool = getPool(), aiService = defaultAIService } = {}
 ) {
   const existing = await getSubmissionById({ submissionId, userId }, pool);
+
+  if (existing.status === 'processing') {
+    throw new ConflictError('Analysis is already in progress for this submission.');
+  }
 
   if (existing.status === 'completed' && existing.analysis) {
     return existing;

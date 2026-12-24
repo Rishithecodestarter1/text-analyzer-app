@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Layout from '../components/Layout.jsx';
 import AnalysisCard from '../components/AnalysisCard.jsx';
@@ -11,22 +11,30 @@ export default function SubmissionDetailPage() {
   const [error, setError] = useState('');
   const [retrying, setRetrying] = useState(false);
 
-  const loadSubmission = useCallback(async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const data = await apiRequest(`/api/submissions/${id}`);
-      setSubmission(data.submission);
-    } catch (err) {
-      setError(err.message || 'Could not load this submission.');
-    } finally {
-      setLoading(false);
-    }
-  }, [id]);
-
   useEffect(() => {
-    loadSubmission();
-  }, [loadSubmission]);
+    let active = true;
+    apiRequest(`/api/submissions/${id}`)
+      .then((data) => {
+        if (active) {
+          setSubmission(data.submission);
+          setError('');
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err.message || 'Could not load this submission.');
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   const handleRetry = async () => {
     setRetrying(true);
