@@ -16,7 +16,7 @@
 ## Phase 1 — Flagship `BillCraft` Build (Weeks 2–4)
 - [x] Pause `QueueLess` cleanly and complete `BillCraft` Week 2 Auth (`register`, `login`, `logout` `jti` revocation, `me`, `authSlice`, `ProtectedRoute`, `LoginPage`, `RegisterPage`, 14 BE + 6 FE tests + browser check)
 - [x] Week 3: Multi-tenant Workspaces, RBAC (`owner`/`accountant`/`viewer`), Client Directory, OpenAPI `/api-docs`
-- [ ] Week 4: Draft Invoices, Atomic Sequential Issuance (`FOR UPDATE`), Idempotent Payments, Audit Events
+- [x] Week 4: Draft Invoices, Atomic Sequential Issuance (`FOR UPDATE`), Idempotent Payments, Audit Events, Public Share Portal, Financial Summary (`19` BE + `13` FE + Playwright E2E merged to `main`)
 
 ## Phase 2 — Verification, Deployment, Portfolio & Job Applications (Weeks 5–8)
 - [ ] `BillCraft` Playwright E2E, security audit, and live deployment (Neon + Render + Vercel)

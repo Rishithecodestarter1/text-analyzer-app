@@ -27,3 +27,13 @@
   - Shared `validateFollowUpQuestion` (`3–500` chars) in `backend/src/utils/wordCount.js` and `frontend/src/utils/wordCount.js`.
   - Frontend `FollowUpPanel.jsx` integrated into `DashboardPage.jsx`, `SubmissionDetailPage.jsx`, `HistoryPage.jsx` (`followupCount` badge), and `index.css`.
 - **Verification Executed (Mocked AI Doubles, Real PGlite + Browser):** Backend lint (`0` errors), backend unit+integration (`17/17` passed, `2.58s`), backend prod audit (`0` vulnerabilities), frontend lint (`0` errors), frontend unit (`3/3` passed, `81ms`), Vite build (`803ms`), frontend prod audit (`0` vulnerabilities), Playwright E2E (`1/1` passed in `8.5s`, `0` console errors, `0` 5xx responses, `375x812` zero overflow).
+
+## 2026-12-29 (Session 2) — Self-Audit Fixes, `rishi-vanilla-portfolio` Polish & `BillCraft` Week 4
+- **Audit & Corrections Found & Fixed:**
+  - Verified `@google/genai@^3.12.0` request options (`{ timeout_ms, signal }`) and `interaction.output_text` against bundled `.d.ts` and runtime `.mjs`; replaced undocumented `gemini-helium` default with official GA `gemini-3.5-flash-lite` across `.env.example`, `env.js`, `openapi.js`, and tests; updated `resolveGeminiThinkingLevel` for `gemini-3.5-flash-lite` / `gemini-3.6-flash` vs `gemini-3.8-flash` / `gemini-4-*`.
+  - Committed and pushed all `Task_tech` Gemini Interactions API changes (`94d90b8`, `7486b19`) that were previously left uncommitted on `main`.
+  - Fixed stale `rishi-vanilla-portfolio/README.md`, tightened wrapping mobile `.availability-pill` (`33.9px`) and desktop `.photo-caption` (`19.8px`), and updated featured cards for `text-analyzer-app` and `BillCraft`.
+- **`BillCraft` Week 4 Implemented & Merged (`a5b6466`):**
+  - Backend: `fiscalYear.ts` (`FYxx-yy` + padded formatter), `invoices.service.ts` (draft CRUD, server GST recomputation, `409` post-issue freeze, concurrent `FOR UPDATE` + `invoice_counters` issuance, `Idempotency-Key` payment deduplication/conflict checks, Owner voiding, `invoice_events`, unauthenticated public share portal, dashboard summary), `invoices.controller.ts`, `invoices.routes.ts`, OpenAPI `v0.4.0`.
+  - Frontend: `utils/money.ts`, `utils/invoiceLabels.ts`, `invoicesSlice.ts`, `InvoicesPage.tsx`, `InvoiceDetailPage.tsx`, `PublicInvoicePage.tsx` (with print CSS), `OverviewPage.tsx` KPI strip, `AppShell.tsx` nav link.
+  - Verification (`BillCraft` `feat/invoicing-payments` -> `main`): Backend `tsc` (`0` errors), `19/19` Vitest specs, backend build & `0` prod audit vulns; frontend `tsc` (`0` errors), `13/13` RTL specs, Vite build (`67` modules, `1.25s`), `0` prod audit vulns; Playwright E2E (`1 passed` in `7.3s`, `0` console/page/HTTP errors, `375x812` mobile zero overflow).

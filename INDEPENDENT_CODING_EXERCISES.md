@@ -45,3 +45,15 @@ Complete these small, bounded tasks yourself so you build independent engineerin
 Write SQL queries (on paper or in `psql`/PGlite) to answer:
 1. List the 5 most recent `completed` submissions for a specific `user_id` along with their `analysis_text` word count.
 2. Count how many `failed` vs `completed` submissions each user has (`GROUP BY user_id, status`).
+
+---
+
+## Exercise 5 (`BillCraft` Week 4): Indian Financial Year Boundary Check
+- **Goal:** Practice pure domain date logic and deterministic unit testing without database dependencies.
+- **Files to Inspect (in `C:\Users\kumar\Documents\billcraft`):**
+  - `backend/src/domain/fiscalYear.ts`
+  - `backend/tests/fiscalYear.test.ts`
+- **Your Task:**
+  1. Read `computeIndianFiscalYear` in `backend/src/domain/fiscalYear.ts` and see why we split `'YYYY-MM-DD'` instead of calling `new Date(dateStr).getMonth()` directly.
+  2. Add one unit test case in `backend/tests/fiscalYear.test.ts` verifying the New Year's Eve boundary (`'2025-12-31'` -> `'FY25-26'`) and New Year's Day (`'2026-01-01'` -> `'FY25-26'`).
+  3. Run `cd C:\Users\kumar\Documents\billcraft\backend && npm test` and verify all specs pass.
