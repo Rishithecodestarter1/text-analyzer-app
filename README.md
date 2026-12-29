@@ -11,7 +11,8 @@ Users register and log in securely, enter **10 text passages (150–250 words ea
 - **Authentication & Security:** Registration, login, server-side JWT revocation on logout (`revoked_tokens`), `bcryptjs` password hashing (12 rounds), protected API endpoints, Helmet headers, CORS, and rate limiting.
 - **10-Passage Submission Workspace:** Exactly 10 numbered textareas with live word counters, color-coded validation badges (`Empty`, `Short`, `Valid`, `Valid • On Target`, `Over`), progress bars, quick-jump indicators, and an optional sample-data loader for quick demonstrations.
 - **Strict Cross-Stack Validation:** Shared `countWords` utility enforces 10 non-empty passages of 150–250 words each on both frontend and backend.
-- **Real AI Synthesis & ≤ 100-Word Enforcement:** Supports **Groq (`openai/gpt-oss-120b`)** and **Google Gemini (`gemini-4-hydrogen`)** via official SDKs, with timeout protection, 429 retry handling, automatic condensation retry if the model exceeds 100 words, and a deterministic `enforceWordLimit(text, 100)` safeguard.
+- **Real AI Synthesis & ≤ 100-Word Enforcement:** Supports **Groq (`openai/gpt-oss-120b`)** and **Google Gemini (`gemini-3.5-flash-lite`)** via official SDKs (`@google/genai` Interactions API), with timeout protection, 429 retry handling, automatic condensation retry if the model exceeds 100 words, and a deterministic `enforceWordLimit(text, 100)` safeguard.
+- **Stateful Gemini Follow-Up Q&A:** After receiving the 100-word synthesis, users can ask follow-up questions about their 10 passages (`POST /api/submissions/:id/followups`) powered by Gemini Interactions API (`previous_interaction_id` chaining + automatic PostgreSQL context re-seeding if an interaction expires) with persisted conversation history.
 - **Failure Preservation & Retry:** If an upstream AI call fails, all 10 validated texts are preserved in PostgreSQL (`status = 'failed'`) and can be retried with one click (`POST /api/submissions/:id/retry`).
 - **User-Isolated History:** Normalized PostgreSQL schema with `ON DELETE CASCADE`, `UNIQUE`, and `CHECK` constraints; users can only view or retry their own submissions.
 - **Interactive API Docs:** Complete OpenAPI 3.0 specification served via Swagger UI at `/api-docs`.
@@ -25,7 +26,7 @@ Users register and log in securely, enter **10 text passages (150–250 words ea
 | Frontend | React 19, Vite 6, JavaScript, React Router 7, Vanilla CSS |
 | Backend | Node.js 24, Express 4, `jsonwebtoken`, `bcryptjs`, `helmet`, `cors`, `express-rate-limit` |
 | Database | PostgreSQL (`pg`) with SQL migrations; embedded `@electric-sql/pglite` fallback for zero-setup local dev/testing |
-| AI Providers | `groq-sdk` (`openai/gpt-oss-120b`) and `@google/genai` (`gemini-4-hydrogen`) |
+| AI Providers | `groq-sdk` (`openai/gpt-oss-120b`) and `@google/genai` (`^3.12.0`, Interactions API with `gemini-3.5-flash-lite`) |
 | API Docs | OpenAPI 3.0 + `swagger-ui-express` (`/api-docs`) |
 | Testing | Node.js `node:test`, `supertest`, and Playwright |
 | Quality & Ops | ESLint, GitHub Actions CI (`.github/workflows/ci.yml`), Docker & Docker Compose |
@@ -100,7 +101,7 @@ cp frontend/.env.example frontend/.env
 
 Edit `backend/.env`:
 - Set `JWT_SECRET` to a random string (at least 32 characters).
-- Set either `GROQ_API_KEY` (recommended free tier, `AI_PROVIDER=groq`, `GROQ_MODEL=openai/gpt-oss-120b`) or `GEMINI_API_KEY` (`AI_PROVIDER=gemini`, `GEMINI_MODEL=gemini-4-hydrogen`).
+- Set either `GROQ_API_KEY` (recommended free tier, `AI_PROVIDER=groq`, `GROQ_MODEL=openai/gpt-oss-120b`) or `GEMINI_API_KEY` (`AI_PROVIDER=gemini`, `GEMINI_MODEL=gemini-3.5-flash-lite`). Set `GEMINI_API_KEY` alongside Groq if you want both Groq synthesis and Gemini Interactive Follow-Up Q&A enabled.
 - **Database:** Set `DATABASE_URL` to your PostgreSQL / Neon connection string, **or leave `DATABASE_URL` empty** during local development to automatically use the built-in `@electric-sql/pglite` PostgreSQL engine.
 
 ### 3. Run database migrations (optional — also runs automatically on server start)
@@ -158,6 +159,7 @@ Interactive Swagger/OpenAPI documentation is available at `/api-docs` (and raw J
 | `GET` | `/api/submissions` | Bearer | List authenticated user's submission history |
 | `GET` | `/api/submissions/:id` | Bearer | View one submission's 10 texts and analysis |
 | `POST` | `/api/submissions/:id/retry` | Bearer | Retry AI analysis for a failed submission |
+| `POST` | `/api/submissions/:id/followups` | Bearer | Ask a stateful Gemini Interactions API follow-up question about a completed submission |
 
 ---
 

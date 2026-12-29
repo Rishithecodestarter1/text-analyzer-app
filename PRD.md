@@ -18,6 +18,8 @@ Users reviewing multiple long-form excerpts (articles, essays, reports, or inter
 4. **Resilience & History:**
    - Preserves all 10 validated texts in PostgreSQL if the upstream LLM times out or fails (`status = 'failed'`), supporting one-click retry (`POST /api/submissions/:id/retry`).
    - Persists submission history per user (`GET /api/submissions`, `GET /api/submissions/:id`).
+5. **Stateful Gemini Follow-Up Q&A:**
+   - Allows authenticated owners of a completed submission to ask follow-up questions (`3–500` chars) grounded in their 10 passages via the Gemini Interactions API (`previous_interaction_id` chaining + PostgreSQL persistence).
 
 ## 4. Non-Goals (Current Scope)
 - Multi-user team sharing or public anonymous submissions.

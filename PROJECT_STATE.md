@@ -1,21 +1,21 @@
-# Project State
+# Current Project State
 
-- **Last Updated:** 2026-12-27
-- **Active Supporting Repo (`Task_tech`):** `https://github.com/Rishithecodestarter1/text-analyzer-app` (public, CI green on `main`)
-- **Primary 6–8 Week Flagship Selected:** `BillCraft` (`C:\Users\kumar\Documents\billcraft`, private GitHub repo `Rishithecodestarter1/billcraft`, **Week 2 Authentication Complete & Merged**)
-- **Supporting Projects:**
-  1. `text-analyzer-app` (`Task_tech` — verified AI + PostgreSQL full-stack app, CI passing)
-  2. `InternShala-Youtube-Project` (public MERN breadth showcase)
-- **Portfolio Hub:** `Rishithecodestarter1/rishi-vanilla-portfolio` (updated & pushed to `https://rishithecodestarter1.github.io/rishi-vanilla-portfolio/`)
-- **GitHub Profile:** Added `Rishithecodestarter1` Profile README; archived/made private 10 empty/stub/duplicate repos; scrubbed `.env` from `job-ready-dev-projects` history and archived it.
-- **Paused / Deferred:** `QueueLess` (paused cleanly to focus exclusively on `BillCraft` as primary flagship).
+**Last Verified Session:** 2026-12-29  
+**Workspace:** `c:\Users\kumar\Documents\Task_tech` (Git branch: `main`, GitHub repo: `https://github.com/Rishithecodestarter1/text-analyzer-app`)
 
-## Completed Through 2026-12-27
-- Audited all local & GitHub repositories, researched 30 Indian job postings (`INDIA_JOB_MARKET_RESEARCH.md`), locked career strategy (`CAREER_ROADMAP.md`), and built `portfolio-career-engineer` skill.
-- Hardened `Task_tech` (concurrency guard, React 19 lint fixes, `:focus-visible`, Docker, GitHub Actions CI), pushed to `Rishithecodestarter1/text-analyzer-app`, and confirmed CI run `52129740903` passed across backend, frontend, and Playwright E2E.
-- Built and verified **BillCraft Week 2 Auth**: `/api/auth/register`, `/api/auth/login`, `/api/auth/logout` (`jti` revocation), `/api/auth/me`, `bcryptjs` cost 12, `authSlice`, `LoginPage`, `RegisterPage`, `ProtectedRoute`, `AppShell`, 14 backend + 6 frontend tests passing, plus live browser verification (`0` console errors, `0` HTTP `>=400`).
+## Active Decisions & Focus
+- **Primary 6–8 Week Flagship Selected:** `BillCraft` (`C:\Users\kumar\Documents\billcraft`, private GitHub repo `Rishithecodestarter1/billcraft`, **Week 3 Workspace Settings, RBAC, Client Directory & OpenAPI `/api-docs` Merged (`323b04e`) — Week 4 Invoicing & Payments starting now**)
+- **Secondary Project Status:** `QueueLess` remains **paused** until `BillCraft` reaches verified MVP & deployment.
+- **Supporting Project #1 (`Task_tech` / `text-analyzer-app`):** Hardened, migrated Gemini synthesis to `@google/genai@^3.12.0` Interactions API (`gemini-3.5-flash-lite`), added Stateful Gemini Follow-Up Q&A (`submission_followups`, `FollowUpPanel.jsx`), verified locally (17 BE + 3 FE + Playwright E2E + `0` prod audit vulns), ready to commit & push to `main`.
 
-## Remaining / Next Priorities
-1. **Rishi's Mentoring & Practice:** Answer comprehension question & complete Exercise 1 (`INDEPENDENT_CODING_EXERCISES.md`).
-2. **Optional GitHub Bio/Website & Cloud Deploy:** Update GitHub profile Bio/Website in GitHub Settings (`gh` CLI token lacked `user` scope) and sign into Vercel + Render + Neon when ready to deploy `text-analyzer-app` and `BillCraft` live.
-3. **`BillCraft` Week 3:** Workspace settings (`GSTIN`, invoice prefix), RBAC (`owner`/`accountant`/`viewer`), Client Directory CRUD, and OpenAPI Swagger UI (`/api-docs`).
+## Portfolio & GitHub Hygiene State
+- **GitHub Profile README:** Published cleanly at `Rishithecodestarter1/Rishithecodestarter1`.
+- **Repo Cleanup Complete:** 10 empty/stub/duplicate repos hidden & archived; `job-ready-dev-projects` had `.env` scrubbed across 59 commits and was archived.
+- **Live Portfolio (`https://rishithecodestarter1.github.io/rishi-vanilla-portfolio/`):** Redesigned cleanly on 2026-12-27 (`a2bd406`) with verified editorial typography, zero-overflow mobile layout, `text-analyzer-app`, and `BillCraft`.
+
+## Immediate Verification Status
+- **Verified Passing Locally:** Backend ESLint (`0` errors), backend `node --test` (`17/17`, `2.58s`), backend prod `npm audit` (`0` vulnerabilities), frontend ESLint (`0` errors), frontend unit tests (`3/3`, `81ms`), Vite build (`803ms`), frontend prod `npm audit` (`0` vulnerabilities), Playwright Chromium E2E (`1/1`, `8.5s`).
+- **Pending Actions / Approvals:**
+  1. Rishi completes **Exercise 1** (`INDEPENDENT_CODING_EXERCISES.md`) + replies to onboarding check-in question.
+  2. Live cloud deploy (Neon + Render + Vercel) awaits Rishi's account login and live `GROQ_API_KEY` / `GEMINI_API_KEY`.
+  3. **`BillCraft` Week 4:** Draft Invoices CRUD, Atomic Sequential Issuance (`FOR UPDATE`), Idempotent Payments, Audit Timeline, Public Invoice View, Dashboard summary, and full verification.

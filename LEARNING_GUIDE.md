@@ -30,6 +30,7 @@
 2. **Concurrency Guard on Retries (`409 Conflict`):** In `submission.service.js`, checking `if (existing.status === 'processing')` before calling the AI prevents double-clicks or parallel API calls from firing two expensive LLM requests for the same submission.
 3. **Shared Validation Invariant:** `frontend/src/utils/wordCount.js` and `backend/src/utils/wordCount.js` use identical `text.trim().split(/\s+/).length` logic so the browser and server never disagree on word counts.
 4. **Why PostgreSQL + `CHECK` Constraints:** Even if someone skips React and hits Express with `curl`, PostgreSQL (`001_initial_schema.sql`) enforces `word_count BETWEEN 150 AND 250` on texts and `word_count BETWEEN 1 AND 100` on analyses.
+5. **Gemini Interactions API & Stateful Chaining (`2026-12-29`):** Instead of re-sending all 2,000 words on every follow-up question, `@google/genai` (`ai.interactions.create`) returns an `interaction.id` saved in `submissions.gemini_interaction_id`. Passing `previous_interaction_id` lets Gemini remember the 10 passages server-side, while `submission_followups` in PostgreSQL persists every Q&A turn and lets our backend automatically re-seed context if a Free-tier interaction expires after 24 hours.
 
 ---
 

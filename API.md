@@ -19,3 +19,4 @@ Interactive Swagger UI is served at `/api-docs` and the OpenAPI 3.0 JSON specifi
 | `GET` | `/api/submissions` | Bearer JWT | None | `200`, `401` | List user's submissions (newest first) |
 | `GET` | `/api/submissions/:id` | Bearer JWT | None | `200`, `401`, `403`, `404` | Fetch single submission + 10 passages + analysis (owner only) |
 | `POST` | `/api/submissions/:id/retry` | Bearer JWT | 12 / 1 min | `200`, `401`, `403`, `404`, `409`, `502`, `504` | Retry AI analysis on a `failed` submission (rejects `409` if `processing`) |
+| `POST` | `/api/submissions/:id/followups` | Bearer JWT | 12 / 1 min | `201`, `400`, `401`, `403`, `404`, `409`, `429`, `502`, `503`, `504` | Ask a stateful Gemini Interactions API follow-up question (`3–500` chars) about a completed submission |
