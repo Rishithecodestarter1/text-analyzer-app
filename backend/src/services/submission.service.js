@@ -6,10 +6,24 @@ import {
   NotFoundError,
   ValidationError,
 } from '../utils/errors.js';
-import { validateTextsSubmission } from '../utils/wordCount.js';
+import {
+  validateFollowUpQuestion,
+  validateTextsSubmission,
+} from '../utils/wordCount.js';
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function formatFollowUp(row) {
+  return {
+    id: row.id,
+    question: row.question,
+    answer: row.answer,
+    model: row.model,
+    interactionId: row.interaction_id || null,
+    createdAt: row.created_at,
+  };
+}
 
 function formatSubmissionSummary(row) {
   return {
@@ -17,6 +31,8 @@ function formatSubmissionSummary(row) {
     userId: row.user_id,
     status: row.status,
     errorMessage: row.error_message || null,
+    geminiInteractionId: row.gemini_interaction_id || null,
+    followupCount: Number(row.followup_count || 0),
     createdAt: row.created_at,
     analysis: row.analysis_id
       ? {
@@ -104,9 +120,11 @@ async function runAnalysisForSubmission(
 
       await client.query(
         `UPDATE submissions
-         SET status = 'completed', error_message = NULL
+         SET status = 'completed',
+             error_message = NULL,
+             gemini_interaction_id = COALESCE($2, gemini_interaction_id)
          WHERE id = $1`,
-        [submissionId]
+        [submissionId, aiResult.interactionId || null]
       );
       await client.query('COMMIT');
     } catch (dbErr) {
@@ -136,7 +154,9 @@ export async function listUserSubmissions(userId, pool = getPool()) {
        s.user_id,
        s.status,
        s.error_message,
+       s.gemini_interaction_id,
        s.created_at,
+       COALESCE(fc.followup_count, 0) AS followup_count,
        a.id AS analysis_id,
        a.analysis_text,
        a.word_count AS analysis_word_count,
@@ -145,6 +165,11 @@ export async function listUserSubmissions(userId, pool = getPool()) {
        a.created_at AS analysis_created_at
      FROM submissions s
      LEFT JOIN analyses a ON a.submission_id = s.id
+     LEFT JOIN (
+       SELECT submission_id, COUNT(*)::int AS followup_count
+       FROM submission_followups
+       GROUP BY submission_id
+     ) fc ON fc.submission_id = s.id
      WHERE s.user_id = $1
      ORDER BY s.created_at DESC`,
     [userId]
@@ -167,6 +192,7 @@ export async function getSubmissionById(
        s.user_id,
        s.status,
        s.error_message,
+       s.gemini_interaction_id,
        s.created_at,
        a.id AS analysis_id,
        a.analysis_text,
@@ -189,22 +215,34 @@ export async function getSubmissionById(
     throw new ForbiddenError('You are not authorized to access this submission.');
   }
 
-  const textsRes = await pool.query(
-    `SELECT id, position, content, word_count
-     FROM submission_texts
-     WHERE submission_id = $1
-     ORDER BY position ASC`,
-    [submissionId]
-  );
+  const [textsRes, followupsRes] = await Promise.all([
+    pool.query(
+      `SELECT id, position, content, word_count
+       FROM submission_texts
+       WHERE submission_id = $1
+       ORDER BY position ASC`,
+      [submissionId]
+    ),
+    pool.query(
+      `SELECT id, question, answer, model, interaction_id, created_at
+       FROM submission_followups
+       WHERE submission_id = $1
+       ORDER BY created_at ASC`,
+      [submissionId]
+    ),
+  ]);
+
+  const followups = followupsRes.rows.map(formatFollowUp);
 
   return {
-    ...formatSubmissionSummary(row),
+    ...formatSubmissionSummary({ ...row, followup_count: followups.length }),
     texts: textsRes.rows.map((t) => ({
       id: t.id,
       position: t.position,
       content: t.content,
       wordCount: t.word_count,
     })),
+    followups,
   };
 }
 
@@ -228,4 +266,68 @@ export async function retryFailedSubmission(
   );
 
   return runAnalysisForSubmission(submissionId, existing.texts, { pool, aiService });
+}
+
+export async function askSubmissionFollowUp(
+  { submissionId, userId, question },
+  { pool = getPool(), aiService = defaultAIService } = {}
+) {
+  const validation = validateFollowUpQuestion(question);
+  if (!validation.valid) {
+    throw new ValidationError(validation.message);
+  }
+
+  const existing = await getSubmissionById({ submissionId, userId }, pool);
+
+  if (existing.status !== 'completed' || !existing.analysis) {
+    throw new ConflictError(
+      'Follow-up Q&A is only available after the initial analysis has completed.'
+    );
+  }
+
+  const aiResult = await aiService.askFollowUp({
+    texts: existing.texts.map((t) => t.content),
+    analysisText: existing.analysis.analysisText,
+    question: validation.normalizedQuestion,
+    previousInteractionId: existing.geminiInteractionId,
+    priorFollowUps: existing.followups,
+  });
+
+  const client = await pool.connect();
+  let insertedRow;
+  try {
+    await client.query('BEGIN');
+    const insertRes = await client.query(
+      `INSERT INTO submission_followups (submission_id, question, answer, model, interaction_id)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING id, question, answer, model, interaction_id, created_at`,
+      [
+        submissionId,
+        validation.normalizedQuestion,
+        aiResult.answer,
+        aiResult.model,
+        aiResult.interactionId || null,
+      ]
+    );
+    insertedRow = insertRes.rows[0];
+
+    await client.query(
+      `UPDATE submissions
+       SET gemini_interaction_id = COALESCE($2, gemini_interaction_id)
+       WHERE id = $1`,
+      [submissionId, aiResult.interactionId || null]
+    );
+    await client.query('COMMIT');
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+
+  const updatedSubmission = await getSubmissionById({ submissionId, userId }, pool);
+  return {
+    followup: formatFollowUp(insertedRow),
+    submission: updatedSubmission,
+  };
 }

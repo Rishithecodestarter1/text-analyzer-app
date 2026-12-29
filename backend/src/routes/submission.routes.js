@@ -12,6 +12,7 @@ export function createSubmissionRouter({ pool, aiService, authenticate }) {
   router.get('/', controller.list);
   router.get('/:id', controller.getById);
   router.post('/:id/retry', submissionRateLimiter, controller.retry);
+  router.post('/:id/followups', submissionRateLimiter, controller.askFollowUp);
 
   return router;
 }

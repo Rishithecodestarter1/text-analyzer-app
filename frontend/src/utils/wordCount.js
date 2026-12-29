@@ -3,6 +3,41 @@ export const MIN_WORDS_PER_TEXT = 150;
 export const MAX_WORDS_PER_TEXT = 250;
 export const TARGET_WORDS_PER_TEXT = 200;
 export const MAX_ANALYSIS_WORDS = 100;
+export const MIN_FOLLOWUP_QUESTION_LENGTH = 3;
+export const MAX_FOLLOWUP_QUESTION_LENGTH = 500;
+
+export function validateFollowUpQuestion(question) {
+  if (typeof question !== 'string') {
+    return {
+      valid: false,
+      message: 'Question must be a non-empty text string.',
+      normalizedQuestion: '',
+    };
+  }
+
+  const normalizedQuestion = question.trim();
+  if (normalizedQuestion.length < MIN_FOLLOWUP_QUESTION_LENGTH) {
+    return {
+      valid: false,
+      message: `Please enter at least ${MIN_FOLLOWUP_QUESTION_LENGTH} characters for your follow-up question.`,
+      normalizedQuestion,
+    };
+  }
+
+  if (normalizedQuestion.length > MAX_FOLLOWUP_QUESTION_LENGTH) {
+    return {
+      valid: false,
+      message: `Follow-up questions cannot exceed ${MAX_FOLLOWUP_QUESTION_LENGTH} characters.`,
+      normalizedQuestion,
+    };
+  }
+
+  return {
+    valid: true,
+    message: null,
+    normalizedQuestion,
+  };
+}
 
 /**
  * Canonical word counter matching backend/src/utils/wordCount.js exactly.

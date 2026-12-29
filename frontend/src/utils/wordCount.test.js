@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { countWords, getWordStatus } from './wordCount.js';
+import {
+  countWords,
+  getWordStatus,
+  validateFollowUpQuestion,
+} from './wordCount.js';
 import { SAMPLE_TEN_TEXTS } from './sampleTexts.js';
 
 test('frontend countWords and getWordStatus match assignment thresholds', () => {
@@ -25,4 +29,14 @@ test('SAMPLE_TEN_TEXTS has exactly 10 passages, each 150-250 words', () => {
       `Sample passage ${idx + 1} has ${wc} words (expected 150-250)`
     );
   });
+});
+
+test('frontend validateFollowUpQuestion matches backend character constraints', () => {
+  assert.equal(validateFollowUpQuestion('').valid, false);
+  assert.equal(validateFollowUpQuestion('no').valid, false);
+  assert.equal(validateFollowUpQuestion('x'.repeat(501)).valid, false);
+
+  const ok = validateFollowUpQuestion(' Compare Passage 1 and Passage 5 ');
+  assert.equal(ok.valid, true);
+  assert.equal(ok.normalizedQuestion, 'Compare Passage 1 and Passage 5');
 });

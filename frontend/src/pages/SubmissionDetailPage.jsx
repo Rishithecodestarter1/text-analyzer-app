@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Layout from '../components/Layout.jsx';
 import AnalysisCard from '../components/AnalysisCard.jsx';
+import FollowUpPanel from '../components/FollowUpPanel.jsx';
 import { apiRequest } from '../api/client.js';
 
 export default function SubmissionDetailPage() {
@@ -80,7 +81,10 @@ export default function SubmissionDetailPage() {
       ) : submission ? (
         <div className="stack-lg">
           {submission.analysis ? (
-            <AnalysisCard analysis={submission.analysis} createdAt={submission.createdAt} />
+            <>
+              <AnalysisCard analysis={submission.analysis} createdAt={submission.createdAt} />
+              <FollowUpPanel submission={submission} onSubmissionUpdate={setSubmission} />
+            </>
           ) : (
             <div className="card alert alert-error alert-with-action">
               <span>

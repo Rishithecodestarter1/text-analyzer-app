@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Layout from '../components/Layout.jsx';
 import TextBoxCard from '../components/TextBoxCard.jsx';
 import AnalysisCard from '../components/AnalysisCard.jsx';
+import FollowUpPanel from '../components/FollowUpPanel.jsx';
 import { apiRequest } from '../api/client.js';
 import {
   REQUIRED_TEXT_COUNT,
@@ -228,10 +229,14 @@ export default function DashboardPage() {
       )}
 
       {resultSubmission?.analysis && (
-        <div ref={resultSectionRef} className="result-section">
+        <div ref={resultSectionRef} className="result-section stack-md">
           <AnalysisCard
             analysis={resultSubmission.analysis}
             createdAt={resultSubmission.createdAt}
+          />
+          <FollowUpPanel
+            submission={resultSubmission}
+            onSubmissionUpdate={setResultSubmission}
           />
         </div>
       )}

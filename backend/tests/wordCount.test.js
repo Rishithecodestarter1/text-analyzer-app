@@ -4,6 +4,7 @@ import {
   countWords,
   validateTextsSubmission,
   enforceWordLimit,
+  validateFollowUpQuestion,
 } from '../src/utils/wordCount.js';
 
 function makeWords(count, prefix = 'word') {
@@ -71,4 +72,14 @@ test('enforceWordLimit preserves <=100 words and caps >100 words cleanly', () =>
   const capped = enforceWordLimit(overlong, 100);
   assert.ok(countWords(capped) <= 100, `Expected <= 100 words, got ${countWords(capped)}`);
   assert.ok(capped.endsWith('.'), 'Expected sentence-boundary preservation');
+});
+
+test('validateFollowUpQuestion enforces 3-500 character bounds', () => {
+  assert.equal(validateFollowUpQuestion(null).valid, false);
+  assert.equal(validateFollowUpQuestion('hi').valid, false);
+  assert.equal(validateFollowUpQuestion('a'.repeat(501)).valid, false);
+
+  const ok = validateFollowUpQuestion('  Which passages disagree?  ');
+  assert.equal(ok.valid, true);
+  assert.equal(ok.normalizedQuestion, 'Which passages disagree?');
 });

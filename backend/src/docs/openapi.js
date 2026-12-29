@@ -69,6 +69,29 @@ export function buildOpenApiSpec(serverUrl = '/') {
             },
           },
         },
+        CreateFollowUpRequest: {
+          type: 'object',
+          required: ['question'],
+          properties: {
+            question: {
+              type: 'string',
+              minLength: 3,
+              maxLength: 500,
+              example: 'Which passages disagree most in tone, and why?',
+            },
+          },
+        },
+        FollowUpItem: {
+          type: 'object',
+          properties: {
+            id: { type: 'string', format: 'uuid' },
+            question: { type: 'string' },
+            answer: { type: 'string' },
+            model: { type: 'string', example: 'gemini-3.5-flash-lite' },
+            interactionId: { type: 'string', nullable: true },
+            createdAt: { type: 'string', format: 'date-time' },
+          },
+        },
         SubmissionText: {
           type: 'object',
           properties: {
@@ -96,6 +119,8 @@ export function buildOpenApiSpec(serverUrl = '/') {
             userId: { type: 'string', format: 'uuid' },
             status: { type: 'string', enum: ['processing', 'completed', 'failed'] },
             errorMessage: { type: 'string', nullable: true },
+            geminiInteractionId: { type: 'string', nullable: true },
+            followupCount: { type: 'integer', minimum: 0 },
             createdAt: { type: 'string', format: 'date-time' },
             analysis: {
               nullable: true,
@@ -112,6 +137,10 @@ export function buildOpenApiSpec(serverUrl = '/') {
                 texts: {
                   type: 'array',
                   items: { $ref: '#/components/schemas/SubmissionText' },
+                },
+                followups: {
+                  type: 'array',
+                  items: { $ref: '#/components/schemas/FollowUpItem' },
                 },
               },
             },
@@ -444,6 +473,58 @@ export function buildOpenApiSpec(serverUrl = '/') {
             403: { description: 'Forbidden' },
             404: { description: 'Submission not found' },
             502: { description: 'AI provider failed again' },
+          },
+        },
+      },
+      '/api/submissions/{id}/followups': {
+        post: {
+          tags: ['Submissions'],
+          summary: 'Ask a stateful Gemini Interactions API follow-up question about a completed submission',
+          security: [{ bearerAuth: [] }],
+          parameters: [
+            {
+              name: 'id',
+              in: 'path',
+              required: true,
+              schema: { type: 'string', format: 'uuid' },
+            },
+          ],
+          requestBody: {
+            required: true,
+            content: {
+              'application/json': { schema: { $ref: '#/components/schemas/CreateFollowUpRequest' } },
+            },
+          },
+          responses: {
+            201: {
+              description: 'Follow-up answer generated via Gemini Interactions API and persisted',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    properties: {
+                      success: { type: 'boolean', example: true },
+                      data: {
+                        type: 'object',
+                        properties: {
+                          followup: { $ref: '#/components/schemas/FollowUpItem' },
+                          submission: { $ref: '#/components/schemas/SubmissionDetail' },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+            400: { description: 'Invalid follow-up question length (must be 3-500 characters)' },
+            401: { description: 'Unauthorized' },
+            403: { description: 'Forbidden — submission belongs to another user' },
+            404: { description: 'Submission not found' },
+            409: { description: 'Submission has not completed initial analysis yet' },
+            429: { description: 'Rate limit exceeded' },
+            502: { description: 'Gemini API request failed' },
+            503: { description: 'GEMINI_API_KEY is not configured' },
+            504: { description: 'Gemini API request timed out' },
           },
         },
       },

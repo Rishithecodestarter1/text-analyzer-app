@@ -124,6 +124,11 @@ export default function HistoryPage() {
                   {item.analysis && (
                     <span className="badge badge-neutral">{item.analysis.model}</span>
                   )}
+                  {item.followupCount > 0 && (
+                    <span className="badge badge-valid">
+                      {item.followupCount} {item.followupCount === 1 ? 'follow-up' : 'follow-ups'}
+                    </span>
+                  )}
                 </div>
 
                 <span className="muted-text small-text">

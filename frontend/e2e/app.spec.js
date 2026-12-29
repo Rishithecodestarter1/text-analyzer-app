@@ -74,18 +74,31 @@ test('Complete end-to-end user journey + validation + history + logout + respons
   await page.getByTestId('analysis-result-card').scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '03_analysis_result.png') });
 
+  // 6b. Ask a Gemini Interactions API follow-up question from Dashboard
+  await expect(page.getByTestId('followup-panel')).toBeVisible();
+  await expect(page.getByTestId('followup-empty-state')).toBeVisible();
+  await page.getByTestId('followup-input').fill('Which passages emphasize automated verification?');
+  await page.getByTestId('followup-submit-btn').click();
+  await expect(page.getByTestId('followup-list')).toBeVisible({ timeout: 15000 });
+  await expect(page.getByTestId('followup-item')).toHaveCount(1);
+  await expect(page.getByTestId('gemini-context-badge')).toBeVisible();
+
   // 7. Navigate to History & verify saved submission
   await page.getByRole('link', { name: 'History' }).click();
   await expect(page).toHaveURL(/\/history$/);
   await expect(page.getByTestId('history-list')).toBeVisible();
   await expect(page.getByTestId('history-list')).toContainText('completed');
+  await expect(page.getByTestId('history-list')).toContainText('1 follow-up');
   await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '04_history.png'), fullPage: true });
 
-  // 8. Open submission detail page & verify all 10 passages
+  // 8. Open submission detail page & verify all 10 passages + persisted follow-up + multi-turn follow-up
   await page.getByRole('link', { name: /View Passages/i }).first().click();
   await expect(page).toHaveURL(/\/submissions\/[0-9a-f-]+$/);
   await expect(page.getByTestId('analysis-result-card')).toBeVisible();
   await expect(page.locator('text=Submitted Passages (10)')).toBeVisible();
+  await expect(page.getByTestId('followup-item')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Which passages diverge most in tone?' }).click();
+  await expect(page.getByTestId('followup-item')).toHaveCount(2, { timeout: 15000 });
   await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '05_submission_detail.png') });
 
   // 9. Verify mobile responsive layout has no horizontal overflow

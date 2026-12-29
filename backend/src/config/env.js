@@ -32,7 +32,7 @@ export function getEnv() {
     groqApiKey: process.env.GROQ_API_KEY || '',
     groqModel: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
     geminiApiKey: process.env.GEMINI_API_KEY || '',
-    geminiModel: process.env.GEMINI_MODEL || 'gemini-4-hydrogen',
+    geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
     aiTimeoutMs: Number(process.env.AI_TIMEOUT_MS || 25000),
   };
 }

@@ -37,11 +37,15 @@ async function main() {
   const pool = createMemoryPgPool();
   await runMigrations(pool);
 
+  const hasLiveGeminiKey = Boolean(
+    process.env.GEMINI_API_KEY && !process.env.GEMINI_API_KEY.includes('your_')
+  );
   const hasLiveKey = Boolean(
     (process.env.GROQ_API_KEY && !process.env.GROQ_API_KEY.includes('your_')) ||
-      (process.env.GEMINI_API_KEY && !process.env.GEMINI_API_KEY.includes('your_'))
+      hasLiveGeminiKey
   );
 
+  let interactionCounter = 0;
   const aiService = hasLiveKey
     ? undefined
     : createAIService({
@@ -51,8 +55,28 @@ async function main() {
           apiKey: 'e2e-test-key',
           timeoutMs: 5000,
         }),
+        resolveGeminiOnlyConfig: () => ({
+          provider: 'gemini',
+          model: 'gemini-3.5-flash-lite',
+          apiKey: 'e2e-gemini-key',
+          timeoutMs: 5000,
+        }),
         callProvider: async () =>
           'Common Themes: Modular full-stack architecture, strict validation across boundaries, relational database integrity, and automated verification. Overall Tone: Pragmatic, constructive, and engineering-focused. Key Takeaways: Enforce constraints programmatically on the backend, isolate user data with verified JWT checks, handle external AI failures gracefully, and validate the complete workflow end to end.',
+        callGeminiInteraction: async ({ input, previousInteractionId }) => {
+          interactionCounter += 1;
+          const marker = '--- Current Follow-Up Question ---\n';
+          const extractedQuestion = input.includes(marker)
+            ? input.split(marker).pop().trim()
+            : input.trim();
+          const chainNote = previousInteractionId
+            ? `Continuing interaction ${previousInteractionId}`
+            : 'Initialized from all 10 passages';
+          return {
+            text: `${chainNote}: Passage 1 and Passage 4 emphasize architectural clarity, while Passage 7 and Passage 10 highlight automated verification in response to "${extractedQuestion.slice(0, 80)}".`,
+            interactionId: `int_e2e_${interactionCounter}`,
+          };
+        },
       });
 
   const app = createApp({ pool, aiService });

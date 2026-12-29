@@ -48,8 +48,10 @@ test('Full REST API integration: Auth, Validation, AI <=100w, Retry, History & U
   await runMigrations(pool);
 
   let aiMode = 'normal';
+  const recordedFollowUpCalls = [];
   const aiService = createAIService({
     resolveConfig: () => ({ provider: 'groq', model: 'openai/gpt-oss-120b', apiKey: 'test', timeoutMs: 2000 }),
+    resolveGeminiOnlyConfig: () => ({ provider: 'gemini', model: 'gemini-3.5-flash-lite', apiKey: 'gemini-test', timeoutMs: 2000 }),
     retryDelayMs: 5,
     callProvider: async () => {
       if (aiMode === 'fail') {
@@ -59,6 +61,14 @@ test('Full REST API integration: Auth, Validation, AI <=100w, Retry, History & U
         return makeWords(145, 'overlength');
       }
       return 'Common Themes: Digital transformation, collaboration, and iterative testing. Overall Tone: Analytical and optimistic. Key Takeaways: Clear architecture and automated checks sustain reliable delivery.';
+    },
+    callGeminiInteraction: async ({ input, previousInteractionId }) => {
+      recordedFollowUpCalls.push({ input, previousInteractionId });
+      const turnNum = recordedFollowUpCalls.length;
+      return {
+        text: `Gemini turn ${turnNum}: Passage 1 and Passage 5 emphasize modular testing.`,
+        interactionId: `int_test_${turnNum}`,
+      };
     },
   });
 
@@ -73,6 +83,7 @@ test('Full REST API integration: Auth, Validation, AI <=100w, Retry, History & U
     const docsRes = await request(app).get('/api-docs.json');
     assert.equal(docsRes.status, 200);
     assert.ok(docsRes.body.paths['/api/submissions']);
+    assert.ok(docsRes.body.paths['/api/submissions/{id}/followups']);
 
     // 2. Register User A
     const regA = await request(app).post('/api/auth/register').send({
@@ -173,6 +184,14 @@ test('Full REST API integration: Auth, Validation, AI <=100w, Retry, History & U
       .post(`/api/submissions/${failedId}/retry`)
       .set('Authorization', `Bearer ${tokenA}`);
     assert.equal(processingRetryRes.status, 409);
+
+    // Follow-up Q&A is rejected with 409 while submission is not completed
+    const blockedFollowUp = await request(app)
+      .post(`/api/submissions/${failedId}/followups`)
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({ question: 'Which passage focuses on testing?' });
+    assert.equal(blockedFollowUp.status, 409);
+
     await pool.query(`UPDATE submissions SET status = 'failed' WHERE id = $1`, [failedId]);
 
     aiMode = 'normal';
@@ -183,7 +202,38 @@ test('Full REST API integration: Auth, Validation, AI <=100w, Retry, History & U
     assert.equal(retryRes.body.data.submission.status, 'completed');
     assert.ok(retryRes.body.data.submission.analysis.wordCount <= 100);
 
-    // 10. User isolation: Register User B and verify B cannot access A's submissions
+    // 9b. Gemini Interactions API Follow-Up Q&A: validation, stateful chaining, persistence
+    const badQuestionRes = await request(app)
+      .post(`/api/submissions/${subAId}/followups`)
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({ question: 'hi' });
+    assert.equal(badQuestionRes.status, 400);
+
+    const turn1Res = await request(app)
+      .post(`/api/submissions/${subAId}/followups`)
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({ question: 'Which passages highlight modular testing?' });
+    assert.equal(turn1Res.status, 201);
+    assert.equal(turn1Res.body.data.followup.interactionId, 'int_test_1');
+    assert.equal(turn1Res.body.data.submission.geminiInteractionId, 'int_test_1');
+    assert.equal(recordedFollowUpCalls[0].previousInteractionId, null);
+
+    const turn2Res = await request(app)
+      .post(`/api/submissions/${subAId}/followups`)
+      .set('Authorization', `Bearer ${tokenA}`)
+      .send({ question: 'Elaborate on Passage 5.' });
+    assert.equal(turn2Res.status, 201);
+    assert.equal(recordedFollowUpCalls[1].previousInteractionId, 'int_test_1');
+    assert.equal(turn2Res.body.data.submission.followups.length, 2);
+
+    const detailWithFollowups = await request(app)
+      .get(`/api/submissions/${subAId}`)
+      .set('Authorization', `Bearer ${tokenA}`);
+    assert.equal(detailWithFollowups.status, 200);
+    assert.equal(detailWithFollowups.body.data.submission.followups.length, 2);
+    assert.equal(detailWithFollowups.body.data.submission.followupCount, 2);
+
+    // 10. User isolation: Register User B and verify B cannot access or ask follow-ups on A's submissions
     const regB = await request(app).post('/api/auth/register').send({
       name: 'Bob Isolated',
       email: 'bob@example.com',
@@ -201,6 +251,12 @@ test('Full REST API integration: Auth, Validation, AI <=100w, Retry, History & U
       .get(`/api/submissions/${subAId}`)
       .set('Authorization', `Bearer ${tokenB}`);
     assert.equal(stealRes.status, 403);
+
+    const stealFollowUp = await request(app)
+      .post(`/api/submissions/${subAId}/followups`)
+      .set('Authorization', `Bearer ${tokenB}`)
+      .send({ question: 'Can Bob query Alice passages?' });
+    assert.equal(stealFollowUp.status, 403);
 
     // 11. Logout revokes token server-side
     const logoutRes = await request(app)

@@ -58,5 +58,24 @@ export function createSubmissionController({ pool, aiService } = {}) {
         next(err);
       }
     },
+
+    async askFollowUp(req, res, next) {
+      try {
+        const result = await submissionService.askSubmissionFollowUp(
+          {
+            submissionId: req.params.id,
+            userId: req.user.id,
+            question: req.body?.question,
+          },
+          { pool, aiService }
+        );
+        res.status(201).json({
+          success: true,
+          data: result,
+        });
+      } catch (err) {
+        next(err);
+      }
+    },
   };
 }
