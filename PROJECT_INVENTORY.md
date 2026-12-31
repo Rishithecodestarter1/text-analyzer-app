@@ -115,3 +115,26 @@
 - **`Intervue_QA_Task` (Public, May 2025):** 3-file Python login script; small QA artifact.
 - **`job-ready-dev-projects` (Private, Mar 2026):** Lovable React+TS+Supabase prototype containing a **committed `.env` file** (security exposure risk — remediate before ever sharing or keep deleted/scrubbed).
 - **Empty / Stub Public Repos (`ebus-management-system`, `MY_Projects`, `local-projects`, `My_new_repo`, `Internship_Projects`, `upgrad-eshop`, `career_guidance`, `ev-recharge-bunk`):** Create clutter on `Rishithecodestarter1`'s public GitHub profile and weaken recruiter first impressions.
+
+---
+
+## 3. Newly Analyzed Folder, Archives & Spec (`2026-12-31`)
+
+### A. Bootcamp Lecture Repository (`c:\Users\kumar\Downloads\club_dec_2025-main`)
+- **Identity & Provenance:** Unzipped copy (no `.git`) of an instructor-led MERN cohort repository (`Lecture-2` through `Lecture-19`, matching the `club_dec_2025` fork already on GitHub).
+- **Progression Covered:** React fundamentals (`Lecture-2`–`Lecture-10`: components, props, `useState`, hooks, React Router), Swiggy clone frontend (`Lecture-11`–`Lecture-13`: Axios live Swiggy API calls, Context/prop drilling, React Router, Redux Toolkit `cartSlice`), Node built-ins (`Lecture-14`–`Lecture-15`: `fs`, `os`), Express MVC (`Lecture-16`), and Swiggy backend (`Lecture-17`–`Lecture-19`: Express + Mongoose + `bcrypt` + `jsonwebtoken` routes/controllers/models).
+- **Security & Engineering Audit Findings:**
+  - **Critical Security Leak:** `Lecture-17/swiggy_01/index.js`, `Lecture-18/swiggy_02/index.js`, and `Lecture-19/swiggy_03/index.js` hardcode a live MongoDB Atlas connection URI and password directly in source code; `Lecture-19/swiggy_03/middleware/verify.js` and `controllers/user.controller.js` hardcode the JWT secret (`'shhhhh'`).
+  - **Portfolio Value:** **Low (Cohort Reference Only)** — classroom trace code (`console.log(req)` in `verify.js`, `map()` without React `key` in `RestaurantDetails.jsx`, unvalidated `req.body` into `findByIdAndUpdate`, `404`/`409` status mix-ups in `login`). Should stay archived as study reference, never pitched as flagship portfolio work or re-pushed with credentials.
+
+### B. Uploaded Archive Bundle (13 `.zip` Files — 12 Unique Projects)
+1. **`Weatherapp-rishinandan1431@gmail.com.zip` (`WeatherNow Dashboard`):** Plain HTML5 + Tailwind CDN + Vanilla JS (`496` lines) + custom CSS animations integrating OpenWeatherMap Current + 5-Day Forecast, Geolocation, `localStorage` recent cities, `C`/`F` toggle, heat warning (`>40C`), and inline error handling. **Finding:** Works cleanly as a beginner frontend showcase (`Keep & Polish`), but **hardcodes the OpenWeather `API_KEY` directly in client-side `script.js`** and uses sequential `fetchJson` calls + raw `innerHTML` templating. Needs `.env` / proxy note or key removal before showcasing cleanly.
+2. **`portfolio-submission-rishinandan1431@gmail.com.zip` (`portfolio-submission/`):** Older static HTML+CSS portfolio containing placeholder Unsplash project cards (`"All the projects are mentioned are dummy and yet have to be created in future"`) plus personal certificates and PDFs. **Finding:** Fully superseded by `C:\Users\kumar\Documents\rishi-vanilla-portfolio` (which already contains the `assets/certificates/` and `assets/images/profile.jpeg` files). Archive cleanly.
+3. **10 Scrimba Practice Zips (plus 1 exact duplicate `Scrim-s02ti16.zip`, SHA-256 `8B0993AAA6F8`):**
+   - *Completed / Functional Vanilla JS Exercises:* `Scrim-s02tj9e.zip` (**Twimba** X-clone with likes/retweets/replies/UUIDs, `innerHTML` XSS risk on raw tweet input), `Scrim-s02ti16.zip` (**Cookie Consent Modal** prank with hover button swap, duplicate copy uploaded twice), `Scrim-s01ribe.zip` (**Emoji Fighter** random picker), `Scrim-s01ua9r.zip` & `Scrim-s01uaas.zip` (**Leads Tracker Chrome Extension** v1 input list and v2 `localStorage` + `chrome.tabs` Manifest V3).
+   - *Starter / Unfinished Scrimba Templates:* `Scrim-s02tj66.zip` (**Restaurant Ordering** — `index.js` is `0` bytes, starter `data.js` only), `Scrim-s04bq1i.zip` (**Random Password Generator** — `generateRandomPassword()` logs to console only, `<h1></h1>` UI unwired), `Scrim_Project.zip` (**Personal Site** — Per Harald Borgen template HTML still in place, Challenge 2 CSS-var JS updated), `Scrim-s027ic2.zip` (**Business Card** — Per Harald Borgen HTML/CSS), `Scrim-s02t90e.zip` (**Space Exploration** static CSS hero).
+   - **Portfolio Value:** **Practice Archive Only** (`Leads Tracker` and `Twimba` are decent early DOM/browser-API stepping stones, while `BillCraft` + `Task_tech` + `rishi-vanilla-portfolio` represent Rishi's real hireable tier).
+
+### C. Attached Spec PDF (`MASTER PROMPT — React To-Do List Application (Vite 7)`)
+- **Identity:** 26-page graded academic assignment specification requiring `npm create vite@7 todo-list-app -- --template react` (`"vite": "^7.x.x"`), 4 React components (`App.jsx` owning all state/handlers, `Header.jsx`, `ToDoList.jsx`, `ToDoItem.jsx`), plain `index.css`/`App.css`, exact `README.md`, 5+ meaningful commits, public GitHub repo (potentially mapping to existing empty repo `To---Do-New`), and 9 manual test scenarios.
+- **Status:** Spec reviewed; awaiting Rishi's confirmation on whether to build & submit it (e.g., for academic credit) alongside ongoing `BillCraft` flagship work.
