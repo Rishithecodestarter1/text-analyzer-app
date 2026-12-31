@@ -31,13 +31,13 @@ Complete these small, bounded tasks yourself so you build independent engineerin
 
 ## Exercise 3 (Intermediate — `BillCraft` Week 1 Prep): Paise & GST Rate Sanity Check
 - **Goal:** Practice strict TypeScript and integer currency arithmetic before Week 2.
-- **Files to Inspect (in `C:\Users\kumar\Documents\billcraft`):**
+- **Files to Inspect (in `C:\Users\kumar\Documents\All_Docs_Projects\billcraft`):**
   - `backend/src/domain/money.ts`
   - `backend/tests/money.test.ts`
 - **Your Task:**
   1. Read `calculateLineTotals` and `formatPaiseToInr` in `money.ts`.
   2. Add one unit test case in `backend/tests/money.test.ts` for a `12%` GST (`1200` bps) inter-state line item and verify `igstPaise === totalTaxPaise` and `cgstPaise === 0`.
-  3. Run `cd C:\Users\kumar\Documents\billcraft\backend && npm run typecheck && npm test`.
+  3. Run `cd C:\Users\kumar\Documents\All_Docs_Projects\billcraft\backend && npm run typecheck && npm test`.
 
 ---
 
@@ -50,10 +50,10 @@ Write SQL queries (on paper or in `psql`/PGlite) to answer:
 
 ## Exercise 5 (`BillCraft` Week 4): Indian Financial Year Boundary Check
 - **Goal:** Practice pure domain date logic and deterministic unit testing without database dependencies.
-- **Files to Inspect (in `C:\Users\kumar\Documents\billcraft`):**
+- **Files to Inspect (in `C:\Users\kumar\Documents\All_Docs_Projects\billcraft`):**
   - `backend/src/domain/fiscalYear.ts`
   - `backend/tests/fiscalYear.test.ts`
 - **Your Task:**
   1. Read `computeIndianFiscalYear` in `backend/src/domain/fiscalYear.ts` and see why we split `'YYYY-MM-DD'` instead of calling `new Date(dateStr).getMonth()` directly.
   2. Add one unit test case in `backend/tests/fiscalYear.test.ts` verifying the New Year's Eve boundary (`'2025-12-31'` -> `'FY25-26'`) and New Year's Day (`'2026-01-01'` -> `'FY25-26'`).
-  3. Run `cd C:\Users\kumar\Documents\billcraft\backend && npm test` and verify all specs pass.
+  3. Run `cd C:\Users\kumar\Documents\All_Docs_Projects\billcraft\backend && npm test` and verify all specs pass.

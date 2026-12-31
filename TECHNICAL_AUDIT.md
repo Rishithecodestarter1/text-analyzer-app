@@ -60,7 +60,7 @@
 - **Database:** **Good** (Normalized `001_initial_schema.sql` with integer paise, workspace RBAC, invoice counters, idempotency table; migrations pass in PGlite).
 - **Engineering & GitHub:** **Good** (Strict TypeScript, `.github/workflows/ci.yml`, Conventional Commits, comprehensive PRD/Architecture/DB/API/Security specs, private repo).
 
-### `QueueLess` (`C:\Users\kumar\Documents\queueless`)
+### `QueueLess` (`C:\Users\kumar\Documents\All_Docs_Projects\queueless`)
 - **Overall:** **Incomplete** (Week 1 skeleton only: 6 backend smoke tests pass, frontend Vite build passes; MongoDB, auth, booking, Socket.IO, GitHub remote, and CI **Not implemented**).
 
 ### `rishi-vanilla-portfolio` (`Rishithecodestarter1/rishi-vanilla-portfolio`)

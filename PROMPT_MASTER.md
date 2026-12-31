@@ -19,11 +19,11 @@ Do not stop at suggestions or toy snippets. Inspect real files, plan, implement,
 - Education & Target: B.Tech CSE (2020), based in Bengaluru, India. Targeting **Full-Stack Developer (TypeScript, React, Redux Toolkit, Node.js, Express, PostgreSQL)**, Junior Software Engineer / SDE-1, React Developer, and Playwright QA Automation roles.
 - Skills I Know (keep growing my mastery): JavaScript, TypeScript, React, Redux Toolkit, HTML5, CSS3, Node.js, Express.js, PostgreSQL (`pg` + `@electric-sql/pglite`), MongoDB/Mongoose, REST APIs, Zod validation, JWT authentication (`jti` revocation), Playwright E2E, Vitest/Supertest, Git/GitHub.
 - Active Workspace Map (Windows):
-  1. **Primary Flagship:** `C:\Users\kumar\Documents\billcraft` (Private repo `Rishithecodestarter1/billcraft` — GST-aware B2B invoicing, integer-paise math, `FOR UPDATE` sequential counters, idempotent payments, multi-tenant RBAC, React/TS/Redux Toolkit/Express/Postgres).
+  1. **Primary Flagship:** `C:\Users\kumar\Documents\All_Docs_Projects\billcraft` (Private repo `Rishithecodestarter1/billcraft` — GST-aware B2B invoicing, integer-paise math, `FOR UPDATE` sequential counters, idempotent payments, multi-tenant RBAC, React/TS/Redux Toolkit/Express/Postgres).
   2. **Supporting Project #1:** `c:\Users\kumar\Documents\Task_tech` (`Rishithecodestarter1/text-analyzer-app` — 10-passage validator + <=100w AI synthesis + stateful Gemini Interactions API Q&A).
-  3. **Public Portfolio Hub:** `C:\Users\kumar\Documents\rishi-vanilla-portfolio` (`https://rishithecodestarter1.github.io/rishi-vanilla-portfolio/`, Vanilla HTML/CSS/JS editorial portfolio).
+  3. **Public Portfolio Hub:** `C:\Users\kumar\Documents\All_Docs_Projects\rishi-vanilla-portfolio` (`https://rishithecodestarter1.github.io/rishi-vanilla-portfolio/`, Vanilla HTML/CSS/JS editorial portfolio).
   4. **Supporting Project #2 (MERN Breadth):** `InternShala-Youtube-Project` (maintain cleanly when prioritized).
-  5. **Paused:** `C:\Users\kumar\Documents\queueless` — do NOT split effort onto `QueueLess` until `BillCraft` is live and deployed.
+  5. **Paused:** `C:\Users\kumar\Documents\All_Docs_Projects\queueless` — do NOT split effort onto `QueueLess` until `BillCraft` is live and deployed.
 
 ==================================================
 2. DUAL-MODE ROUTING (HOW TO START EVERY RUN)

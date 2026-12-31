@@ -6,4 +6,4 @@
 3. **Prepare Cloud Deployment Accounts (`BillCraft` Week 5 + `Task_tech` Live URLs):** Sign into free tiers on Neon (`console.neon.tech`), Render (`render.com`), and Vercel (`vercel.com`), plus keep a free `GROQ_API_KEY` / `GEMINI_API_KEY` ready for `Task_tech` when you want both apps deployed live.
 
 ## Next Coding Session (`BillCraft` Week 5)
-- Move to `C:\Users\kumar\Documents\billcraft` for Week 5 deployment prep, production security/CORS/rate-limit verification, live cloud deployments (once accounts are connected), and linking verified live URLs onto `rishi-vanilla-portfolio`.
+- Move to `C:\Users\kumar\Documents\All_Docs_Projects\billcraft` for Week 5 deployment prep, production security/CORS/rate-limit verification, live cloud deployments (once accounts are connected), and linking verified live URLs onto `All_Docs_Projects\rishi-vanilla-portfolio`.
