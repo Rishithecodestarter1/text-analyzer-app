@@ -183,5 +183,5 @@ Interactive Swagger/OpenAPI documentation is available at `/api-docs` (and raw J
 - [Security](SECURITY.md) | [Testing](TESTING.md) | [Test Report](TEST_REPORT.md) | [Deployment](DEPLOYMENT.md)
 - [Portfolio Case Study](PORTFOLIO_CASE_STUDY.md) | [Contributing](CONTRIBUTING.md)
 - [Beginner's Guide](docs/BEGINNER_GUIDE.md) | [Learning Guide](LEARNING_GUIDE.md) | [Exercises](INDEPENDENT_CODING_EXERCISES.md)
-- [Interview Prep](INTERVIEW_PREPARATION.md) | [Career Roadmap](CAREER_ROADMAP.md) | [Job Market Research](INDIA_JOB_MARKET_RESEARCH.md)
+- [Interview Prep](INTERVIEW_PREPARATION.md) | [Career Roadmap](CAREER_ROADMAP.md) | [Job Market Research](INDIA_JOB_MARKET_RESEARCH.md) | [Autonomous Engineer Prompt](PROMPT_MASTER.md)
 - Detailed Specs: [Project Plan](docs/PROJECT_PLAN.md) | [Requirements](docs/REQUIREMENTS_CHECKLIST.md) | [ER Diagram](docs/ER_DIAGRAM.md) | [Assumptions](docs/ASSUMPTIONS.md)

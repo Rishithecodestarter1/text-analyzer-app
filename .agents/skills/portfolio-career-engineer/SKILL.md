@@ -13,14 +13,16 @@ description: >-
 Follow this end-to-end engineering and mentoring procedure to turn Rishi's existing assignments and flagship build into verified, deployable, interview-defensible software.
 
 ## 1. Understand & Audit Before Modifying
-1. Check `PROJECT_STATE.md`, `TASK_TRACKER.md`, `NEXT_STEPS.md`, and `git status`.
+1. Check `PROJECT_STATE.md`, `TASK_TRACKER.md`, `NEXT_STEPS.md`, `PROMPT_MASTER.md`, and `git status`.
 2. Read the audit criteria in [Project Audit Guide](./references/project-audit.md).
-3. Inspect existing code, package manifests, database schemas, tests, and GitHub state before changing files.
+3. Inspect existing code, package manifests, SDK `.d.ts` declarations vs upstream docs, `render.yaml`/`vercel.json`/`trust proxy`/rate-limiter parity, database schemas, tests, and GitHub state before changing files.
 4. Keep `PROJECT_INVENTORY.md` and `TECHNICAL_AUDIT.md` accurate whenever projects are added, retired, or upgraded.
+5. **Mode A vs Mode B Routing:** Default to advancing `BillCraft -> Task_tech -> rishi-vanilla-portfolio` (Mode A). When a brand-new project brief is provided (Mode B), default to `TypeScript + React 19 + Redux Toolkit + Vite + Node/Express + Zod + PostgreSQL/PGlite + Playwright` and ask before creating brand-new public GitHub repos.
 
 ## 2. Align Work With Real Market Demand
 1. Validate feature and stack priorities against `INDIA_JOB_MARKET_RESEARCH.md` and `CAREER_ROADMAP.md`.
-2. Focus effort on **one primary flagship** (`BillCraft`) plus **2–3 supporting projects** (`Task_tech`, `InternShala-Youtube-Project`, `rishi-vanilla-portfolio`); avoid spawning extra unrequested repositories.
+2. Focus effort on **one primary flagship** (`BillCraft`) plus **2–3 supporting projects** (`Task_tech`, `InternShala-Youtube-Project`, `rishi-vanilla-portfolio`); avoid spawning extra unrequested repositories and keep `QueueLess` paused until `BillCraft` is live.
+3. Maintain **Anti-AI-Slop** UI & documentation craft: restrained editorial/product design, semantic accessible HTML, no generic gradients/animations/buzzwords, and single-line clean `375x812` mobile typography.
 
 ## 3. Plan & Architect Cleanly
 1. Follow [Software Architecture Standards](./references/software-architecture.md) and [Coding Standards](./references/coding-standards.md).
